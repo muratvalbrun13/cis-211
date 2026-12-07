@@ -111,7 +111,7 @@ header nav ul li a .arrow{
   height:16px;
 }
 header nav ul li a.arrow::after {
-  font-size: 1 rem;
+  font-size: 1rem;
 }
 footer {
   font-family: var(--font-body);
@@ -329,6 +329,7 @@ font-family:var(--font-display);
 .clarity h2 span{
 font-family:var(--font-display);
 }
+}
 
 /* ==========================================================================
    BREAKPOINT 2: Tablet (768px – 1023px)
@@ -356,6 +357,7 @@ font-family:var(--font-display);
 font-family:var(--font-display);
 
 }
+}
 
 /* ==========================================================================
    BREAKPOINT 3: Laptop / Small Desktop (1024px – 1279px)
@@ -381,6 +383,7 @@ font-family:var(--font-display);
 }
 .clarity h2 span{
 font-family:var(--font-display);
+}
 }
 
 /* ==========================================================================
@@ -408,6 +411,7 @@ font-family:var(--font-display);
 .clarity h2 span{
 font-family:var(--font-display);
 }
+}
 
 /* ==========================================================================
    BREAKPOINT 5: Large / Widescreen Desktop (1536px and up)
@@ -433,4 +437,6 @@ font-family:var(--font-display);
 }
 .clarity h2 span{
 font-family:var(--font-display);
+}
+
 }
