@@ -1,12 +1,19 @@
+/* Simple starter CSS */
+
 :root {
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Radio Canada Big', sans-serif;
+  --font-body: 'Radio Canada', sans-serif;
   --bg: #ffffff;
   --text: #222222;
   --muted: #666666;
   --accent: #2f5bd8;
-  --btncolor:#000;
-  --btncolor2:#e8dfdf;
+  --btncolor: #000;
+  --btncolor2: #e8dfdf;
   --border: #dddddd;
-  --radius: 6px;
+  --radius: 16px;
+  --font-size: 1rem;
 }
 
 * {
@@ -15,7 +22,7 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-serif);
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
@@ -26,90 +33,176 @@ img {
   display: block;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.2;
   margin-bottom: 0.5em;
-  
-  }
-  h1{
-  font-size:3rem;
 }
+
+h1 {
+  font-size: 3rem;
+}
+
 p {
-  color:var(--text);
+  color: var(--text);
   margin-bottom: 1em;
-  font-size:1rem;
+  font-size: 1rem;
 }
 
 a {
   color: var(--accent);
 }
-
 /* Layout */
-.container {
-  max-width: 960px;
+
+main.container {
+   display: grid;
+  gap: 1rem;
+  /* Equal columns that shrink cleanly without overflowing */
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Equal rows; use minmax(auto, 1fr) if height is constrained */
+  grid-template-rows: repeat(7, auto);
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 1rem;
+}
+
+main .sustainability{
+  height:862px;
+}
+main .clarity{
+  height:678px;
 }
 
 header,
 footer {
   padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
 }
-header nav{
-  display:flex;
-  justify-content:space-between;
-  margin:0px 20px;  
+
+header {
+  background-color: #a8d3ff;
 }
-header nav ul{
-  display:flex;
-  flex-direction:row;
-  list-style:none;
-  gap:20px;
+.logo a{
+  text-decoration: none;
+  color:var(--text);
 }
-header nav ul li{
+header nav {
+  display: flex;
+  justify-content: space-between; /* Pushes nav to one side, logo to the other */
+  padding: 0px 20px;
+}
+
+header nav ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  gap: 20px;
+}
+
+header nav ul li {
   color: var(--text);
 }
-header nav ul li a{
+
+header nav ul li a {
   text-decoration: none;
   color: var(--text);
+  display:inline-flex;align-items: center;
+  font-size: var(--font-size);
+  font-family: var(--font-body);
+}
+header nav ul li a .arrow{
+  gap: 0.35rem;
+  text-decoration: none;
+  color: #0f172a;
+  width:16px;
+  height:16px;
+}
+header nav ul li a.arrow::after {
+  font-size: 1rem;
 }
 footer {
-  border-top: 1px solid var(--border);
+  font-family: var(--font-body);
   border-bottom: none;
   color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Pushes nav to one side, copyright to the other */
+  align-items:flex-start;
+  /* Vertically centers links with text */
+  padding: 1.25rem 1.25rem;
+  height:588px;
+  background-color:#fff546;
 }
-footer nav ul{
+footer .navTop{
   display:flex;
   flex-direction:row;
+  justify-content: space-between;
+}
+footer nav {
+  display:flex;
+  justify-content: space-between;
+  width:100%;
+}
+footer nav ul {
+  display: flex;
+  gap: 1.5rem;
+  /* Spacing between footer links */
   list-style: none;
-  
+  /* Removes default bullet points */
+  margin: 0;
+  padding: 0;
 }
-footer nav ul li{
+footer nav ul li a {
   color: var(--text);
+  font-family: var(--font-body);
+  text-decoration: none;
+  font-weight:300;
 }
-main {
-  padding: 2rem 0;
+footer .copy {
+  color: var(--muted);
 }
-main.container{
-  display:grid;
+footer .footerImage{
+  background-image:url('../images/Footerbgimage.png');
+  background-size: cover;        /* Scales image to fill entire element without distortion */
+  background-position: center;   /* Anchors focus to center */
+  background-repeat: no-repeat;  /* Prevents image tiling */
+  height:280px;
+  width:100%;
+}
+footer .footerLogo{
+  background-image:url('../images/textLogo.png');
+  background-size: cover;        /* Scales image to fill entire element without distortion */
+  background-position: center;   /* Anchors focus to center */
+  background-repeat: no-repeat;  /* Prevents image tiling */
+  height:204px;
+  width:100%;
 }
 /* Button */
 .btn {
-  /*-webkit-appearance: none; */
-  display: inline-block;
   padding: 0.6rem 1.2rem;
   border: none;
   border-radius: var(--radius);
   background: var(--btncolor);
   color: #fff;
   font-size: 1rem;
+  gap: 0.75rem;
   text-decoration: none;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.btn2{
-  /*-webkit-appearance: none; */
+.btn::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  /* Matches text color automatically */
+}
+
+.btn2 {
   display: inline-block;
   padding: 0.6rem 1.2rem;
   border: none;
@@ -119,28 +212,58 @@ main.container{
   font-size: 1rem;
   text-decoration: none;
   cursor: pointer;
+}
 
-}.btn:hover {
+.btn:hover {
   opacity: 0.9;
 }
 
-/* Card */
-.card {
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
+
 /* Hero */
-.hero{
-  width:1200px;
-  height:800px;
-  background-color: #fff;
-  text-align:center;
+.container .hero {
+  grid-column: 1/-1;
+  grid-row:1;
+  /*flex-direction: column;*/
+  align-items: center;
+  /* Centers items horizontally */
+  text-align: center;
+  /* Centers inline text */
+  width: 100%;
+  background-image: linear-gradient(180deg, #a8d3ff 0%, #fff4df 100%);
+  background-size: 100% 70%;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-color: #ffffff;
+  padding: 5rem 0 0;
 }
-.hero .heroImg{
-  width:960px;
-  height:608px;
+
+.container .hero h1 {
+  font-size: 80px;
 }
+
+.container .hero h1 span {
+  font-family: var(--font-display);
+  font-weight:bold;
+}
+
+.container .hero .heroImg {
+  margin-top: 56px;
+}
+
+.container .hero .heroImg img {
+  max-width: 960px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+/*Sustainability*/
+.container .sustainability{
+grid-row:2;
+}
+
+/*End of Sustainability*/
+
 /* Forms */
 input,
 textarea {
@@ -150,8 +273,209 @@ textarea {
   border-radius: var(--radius);
   font: inherit;
 }
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+/*Clarity for Muralda*/
+/*Container*/
+.container .clarity{
+  grid-row:3;
+  grid-column:1/-1;
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Values-section-bg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+}
+/* Card */
+.clarity .cardswrapper .card{
+  padding: 2.5rem;
+}
+.container .clarity .card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color:#fff;
+}
+.clarity .cardswrapper .card img {
+  margin-bottom:2rem;
+}
+.clarity .cardswrapper .card h5 {
+  font-size:20px;
+  font-family:var(--font-display);
+}
+.clarity .cardswrapper {
+  display:flex;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+/*end of Clarity by Muralda*/
+/*Artcle hero - Kwasi*/
+
+
+/*End of article hero - Kwasi*/
+.container .request{
+grid-row:7;
+grid-column:1 / -1;
+}
+/* ==========================================================================
+   BREAKPOINT 1: Small Phones / Large Mobile (320px – 767px)
+   ========================================================================== */
+@media (min-width: 320px) and (max-width: 767px) {
+  .container {
+    max-width: 767px;
+  }
+  .clarity{
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Values-section-bg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+}
+.clarity .cardswrapper {
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+}
+
+/* ==========================================================================
+   BREAKPOINT 2: Tablet (768px – 1023px)
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    max-width: 768px;    
+  }
+  .clarity{
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Valuessection-tablet.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+
+}
+.clarity .cardswrapper {
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+}
+
+/* ==========================================================================
+   BREAKPOINT 3: Laptop / Small Desktop (1024px – 1279px)
+   ========================================================================== */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .container {
+    max-width: 1024px;  
+  }
+  .clarity{
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Values-section-bg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+}
+}
+
+/* ==========================================================================
+   BREAKPOINT 4: Standard Desktop (1280px – 1535px)
+   ========================================================================== */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .container {
+    max-width: 1200px;   
+  }
+  .clarity{
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Values-section-bg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+}
+}
+
+/* ==========================================================================
+   BREAKPOINT 5: Large / Widescreen Desktop (1536px and up)
+   ========================================================================== */
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1360px;   
+  }
+    .clarity{
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items:center;
+  background-image:url("../images/Values-section-bg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  padding:120px 20px;
+}
+.clarity h2 {
+  font-size:80px;
+  text-align:center;
+}
+.clarity h2 span{
+font-family:var(--font-display);
+}
+
 }
